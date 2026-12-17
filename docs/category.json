@@ -1,0 +1,256 @@
+{
+  "info": {
+    "name": "API - Category (baseUrl)",
+    "description": "Colección de pruebas para /categories usando {{baseUrl}} = http://localhost:3000/api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "category",
+      "description": "Endpoints y casos de prueba para el módulo categories.",
+      "item": [
+        {
+          "name": "1. Crear — el slug se genera solo y pierde la tilde",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Programación Web\",\n  \"description\": \"Artículos de desarrollo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            },
+            "description": "Crea la categoría 'Programación Web' generando el slug automáticamente sin tilde (programacion-web). Guarda el id para los pasos 7, 8 o 9."
+          },
+          "response": []
+        },
+        {
+          "name": "2. Crear con slug explícito",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bases de Datos\",\n  \"slug\": \"bbdd\",\n  \"description\": \"SQL y NoSQL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3. Nombre repetido — 409",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Programación Web\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            },
+            "description": "Espera 409 Conflict por nombre duplicado."
+          },
+          "response": []
+        },
+        {
+          "name": "4. Slug con formato inválido — 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Otra\",\n  \"slug\": \"Con Mayúsculas Y Espacios\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            },
+            "description": "Espera 400 Bad Request por formato de slug inválido."
+          },
+          "response": []
+        },
+        {
+          "name": "5. Listar (ordenadas por nombre)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "6. Por slug",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories/slug/programacion-web",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories",
+                "slug",
+                "programacion-web"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "7. Renombrar — el slug se regenera",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Desarrollo Web Moderno\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories/PEGA-AQUI-EL-ID",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories",
+                "PEGA-AQUI-EL-ID"
+              ]
+            },
+            "description": "Reemplaza PEGA-AQUI-EL-ID con el ID de la categoría. Verifica que el slug se regenere."
+          },
+          "response": []
+        },
+        {
+          "name": "8. Borrar una categoría SIN posts — 204",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories/PEGA-AQUI-EL-ID",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories",
+                "PEGA-AQUI-EL-ID"
+              ]
+            },
+            "description": "Reemplaza PEGA-AQUI-EL-ID con una categoría sin posts asociados. Espera 204 No Content."
+          },
+          "response": []
+        },
+        {
+          "name": "9. Borrar una categoría CON posts — 409 (hazlo después de la página 6)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories/PEGA-AQUI-EL-ID",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories",
+                "PEGA-AQUI-EL-ID"
+              ]
+            },
+            "description": "Reemplaza PEGA-AQUI-EL-ID con una categoría que tenga posts asociados. Espera 409 Conflict."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

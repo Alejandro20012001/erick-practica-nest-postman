@@ -1,0 +1,249 @@
+{
+  "info": {
+    "name": "post",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Colección de pruebas para los endpoints de posts en NestJS."
+  },
+  "variable": [
+    {
+      "key": "host",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "post",
+      "item": [
+        {
+          "name": "1. Crear un post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Introducción a NestJS\",\n  \"content\": \"Contenido del artículo de prueba.\",\n  \"categoryId\": \"PEGA-AQUI-EL-ID-DE-CATEGORIA\",\n  \"authorId\": \"PEGA-AQUI-EL-ID-DE-USUARIO\",\n  \"published\": true\n}"
+            },
+            "url": {
+              "raw": "{{host}}/posts",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2. Mismo título otra vez — el slug se autoincrementa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Introducción a NestJS\",\n  \"content\": \"Otro contenido distinto aqui.\",\n  \"categoryId\": \"PEGA-AQUI-EL-ID-DE-CATEGORIA\"\n}"
+            },
+            "url": {
+              "raw": "{{host}}/posts",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3. Categoría inexistente — 404",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Un titulo cualquiera\",\n  \"content\": \"Contenido suficientemente largo\",\n  \"categoryId\": \"00000000-0000-4000-8000-000000000000\"\n}"
+            },
+            "url": {
+              "raw": "{{host}}/posts",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4. categoryId que no es UUID — 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Un titulo\",\n  \"content\": \"Contenido largo aqui\",\n  \"categoryId\": \"abc\"\n}"
+            },
+            "url": {
+              "raw": "{{host}}/posts",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5. Enviar un slug — 400 por forbidNonWhitelisted",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Un titulo\",\n  \"content\": \"Contenido largo aqui\",\n  \"categoryId\": \"PEGA-AQUI\",\n  \"slug\": \"lo-pongo-yo\"\n}"
+            },
+            "url": {
+              "raw": "{{host}}/posts",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "6. Listar — cada post trae su categoría y su autor anidados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/posts",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "7. Por slug",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/posts/slug/introduccion-a-nestjs",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "posts",
+                "slug",
+                "introduccion-a-nestjs"
+              ]
+            }
+          }
+        },
+        {
+          "name": "8. Cambiar de categoría",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": \"OTRO-ID-DE-CATEGORIA\"\n}"
+            },
+            "url": {
+              "raw": "{{host}}/posts/PEGA-AQUI-EL-ID",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "posts",
+                "PEGA-AQUI-EL-ID"
+              ]
+            }
+          }
+        },
+        {
+          "name": "9. Publicar",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"published\": true\n}"
+            },
+            "url": {
+              "raw": "{{host}}/posts/PEGA-AQUI-EL-ID",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "posts",
+                "PEGA-AQUI-EL-ID"
+              ]
+            }
+          }
+        },
+        {
+          "name": "10. Intentar borrar la categoría del post — 409",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/categories/PEGA-AQUI-EL-ID-DE-CATEGORIA",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "categories",
+                "PEGA-AQUI-EL-ID-DE-CATEGORIA"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
